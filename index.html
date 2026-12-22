@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biruh Tesfa | Credential Verification</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--text:#111827;--muted:#526071;--border:#e5eaf1;--crimson:#c41230;--dark:#a10e27;--green:#138a5b;--amber:#b45309;--shadow:0 10px 30px rgba(15,23,42,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.container{max-width:1120px;margin:auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:14px;padding:15px 0}
+.logo-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#d91c3c,var(--crimson));display:grid;place-items:center;color:white;font-size:25px}
+.brand-title{font-size:21px;font-weight:800}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+main{padding:40px 0 55px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:35px;align-items:start}
+.pill-badge{display:inline-block;background:#fdf0f2;color:var(--crimson);padding:7px 14px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:18px}h1 span{color:var(--crimson)}
+.lead{color:var(--muted);margin-bottom:25px}
+.checklist{list-style:none;display:grid;gap:14px;margin-bottom:30px}.checklist li{display:flex;gap:12px;color:#334155}
+.check-icon{width:24px;height:24px;background:#d9f9e6;color:#0f7640;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:22px;border-top:1px solid var(--border)}
+.stat-value{font-size:20px;font-weight:800}.stat-label{font-size:10px;color:#7a869a;letter-spacing:1px}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.card-title{font-size:21px;font-weight:800}.chip-subtle{background:#eef2f6;padding:5px 9px;border-radius:30px;font-size:10px}
+.card-desc{color:var(--muted);font-size:14px;margin-bottom:22px}
+.field-label{display:block;font-weight:700;font-size:12px;margin-bottom:9px}
+.code-input-wrap{border:2px solid var(--crimson);border-radius:15px;padding:3px}
+.code-input{width:100%;border:0;outline:0;padding:15px;text-align:center;font-size:28px;font-weight:800;letter-spacing:10px}
+.helper-text{font-size:12px;color:#7a869a;margin:10px 0 18px}
+.btn-primary{width:100%;background:var(--crimson);color:white;border:0;border-radius:13px;padding:15px;font-weight:800;cursor:pointer}
+.btn-primary:hover{background:var(--dark)}
+.quick-codes{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);font-size:12px}
+.code-chip{border:1px solid #dbe2ea;border-radius:20px;padding:5px 9px;cursor:pointer;background:#f1f5f9}
+.result-box{display:none;margin-top:20px;padding:18px;border-radius:15px}
+.result-box.valid{display:block;background:#f0fdf4;border:1px solid #bbf7d0}
+.result-box.expired{display:block;background:#fffbeb;border:1px solid #fde68a}
+.result-box.invalid{display:block;background:#fef2f2;border:1px solid #fecaca}
+.result-status{font-weight:800;font-size:13px;margin-bottom:12px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result-grid dt{font-size:10px;color:#7a869a}.result-grid dd{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.security-note{font-size:12px;color:var(--muted);margin-top:17px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.info-card{background:white;padding:23px;border-radius:17px;border:1px solid var(--border)}
+.info-kicker{color:var(--crimson);font-weight:800;font-size:12px;margin-bottom:10px}
+footer{background:white;border-top:1px solid var(--border);padding:35px 0}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px}
+.footer-heading{font-size:12px;color:#7a869a;font-weight:800;margin-bottom:10px}
+footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
+.footer-bottom{text-align:center;padding-top:25px;font-size:12px;color:#7a869a}
+.staff-btn{border:0;background:none;color:var(--crimson);cursor:pointer;font-weight:700;padding:10px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:50;place-items:center;padding:20px}
+.modal-backdrop.open{display:grid}.modal{background:white;border-radius:18px;padding:25px;width:100%;max-width:400px}
+.modal h3{margin-bottom:7px}.modal input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:10px 0}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}.btn-ghost{padding:10px 16px;border:0;border-radius:9px;cursor:pointer}
+#credential{display:none;max-width:520px;margin:25px auto;background:white;border-radius:16px;overflow:hidden;border:1px solid #dce3ec;box-shadow:0 14px 36px #111a2b20}
+.credential-header{background:linear-gradient(135deg,#c2183b,#9e112e);color:white;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.credential-body{padding:22px 20px;position:relative}
+.status-ribbon{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-22deg);font-size:24px;font-weight:900;color:#c2183b35;border:4px solid #c2183b30;padding:6px 12px;white-space:nowrap;pointer-events:none}
+.top-grid{display:grid;grid-template-columns:110px 1fr;gap:18px;position:relative;z-index:2}
+.photo-frame{background:#eef2f6;border-radius:10px;overflow:hidden;text-align:center}
+.avatar{height:125px;background:#cfd7e2;overflow:hidden;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.avatar-fallback{width:100%;height:100%;display:none;place-items:center;font-weight:900;font-size:26px;color:#334155;background:#cfd7e2}
+.initials{padding:8px;font-weight:800;background:#f7f9fc}
+.photo-btn{margin-top:6px;width:100%;padding:6px;font-size:11px;font-weight:700;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;cursor:pointer}
+.photo-caption{font-size:9px;text-align:center;margin-top:8px;color:#7d8999}
+.eyebrow{font-size:11px;color:var(--crimson);font-weight:800;letter-spacing:2px}
+.credential-name{font-size:22px;font-weight:800;margin:5px 0}.org{font-size:13px;color:#5b6778;margin-bottom:15px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meta small{display:block;font-size:9px;color:#8e99a8;font-weight:800}.meta strong{font-size:12px;overflow-wrap:anywhere}
+.badges{display:grid;gap:8px;margin-top:18px;position:relative;z-index:2}
+.badge{display:inline-block;width:max-content;padding:6px 12px;border-radius:20px;font-size:10px;font-weight:800}
+.badge-green{background:#138a5b;color:white}.badge-amber{background:#fff6dc;color:#a36a14}
+.divider{height:1px;background:#e6ebf1;margin:18px 0}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.codes{display:flex;gap:8px}.barcode{width:62px;height:58px;background:repeating-linear-gradient(90deg,#182235 0 2px,#fff 2px 4px,#182235 4px 7px,#fff 7px 9px)}
+.qr{width:58px;height:58px;border:2px solid #182235;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px}
+.qr i{background:#182235}.qr i.o{background:white}
+.code-text{font-size:10px;margin-top:5px;color:#6c7787}
+.sig-box{text-align:right}.sig-line{font-family:cursive;font-size:25px;border-bottom:1px solid #ddd}
+.sig-name{font-size:11px;font-weight:800}.sig-role{font-size:9px;color:#8792a2}
+.stamp{display:inline-block;margin-top:7px;border:2px solid #c96b82;color:#b44762;padding:4px 8px;font-size:9px;font-weight:900}
+.credential-footer{background:#f7f9fc;padding:13px 18px;font-size:10px;color:#687485}
+.card-actions{display:flex;gap:10px;margin:15px auto;max-width:520px}
+.card-actions button{flex:1;padding:12px;border:0;border-radius:10px;cursor:pointer;font-weight:700}
+.download-btn{background:#111a2b;color:white}.print-btn{background:#e5eaf1;color:#111827}
+@media(max-width:850px){.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
+@media(max-width:480px){.card{padding:18px}.top-grid{grid-template-columns:90px 1fr;gap:12px}.avatar{height:105px}.bottom-grid{grid-template-columns:1fr}.sig-box{text-align:left}}
+@media print{body *{visibility:hidden}#credential,#credential *{visibility:visible}#credential{display:block!important;position:absolute;top:0;left:0;width:100%;box-shadow:none}.card-actions,.photo-btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo-mark">✦</div><div><div class="brand-title">Biruh Tesfa</div><div class="brand-sub">INTERNATIONAL TALENT ACQUISITION</div></div></div></header>
+<main class="container">
+<section class="hero-grid">
+<div>
+<div class="pill-badge">✦ VERIFIED CREDENTIAL PORTAL</div>
+<h1>Biruh Tesfa <span>Credential Verification</span></h1>
+<p class="lead">Verify a candidate credential in seconds. Biruh Tesfa Registration Confirmation Card System.</p>
+<ul class="checklist">
+<li><span class="check-icon">✓</span><span>Unique verification codes for registered candidates.</span></li>
+<li><span class="check-icon">✓</span><span>Verification links can automatically fill the code.</span></li>
+<li><span class="check-icon">✓</span><span>Expired and invalid credentials are clearly identified.</span></li>
+</ul>
+<div class="stats">
+<div><div class="stat-value">2012</div><div class="stat-label">Established</div></div>
+<div><div class="stat-value">Verified</div><div class="stat-label">Digital Registry</div></div>
+<div><div class="stat-value">AM · EN</div><div class="stat-label">Languages</div></div>
+</div>
+</div>
+<div>
+<div class="card">
+<div class="card-header"><div class="card-title">Verify a 6-digit code</div><span class="chip-subtle">REGISTRY LOOKUP</span></div>
+<p class="card-desc">Enter the code from the candidate's digital ID card.</p>
+<label class="field-label" for="codeInput">Verification Code</label>
+<div class="code-input-wrap"><input id="codeInput" class="code-input" type="text" inputmode="numeric" maxlength="6" placeholder="------"></div>
+<p class="helper-text">Six digits, numbers only.</p>
+<button class="btn-primary" id="verifyBtn">Verify Credential</button>
+<div class="quick-codes"><span>Codes:</span><button class="code-chip" data-code="372282">372282 Valid</button><button class="code-chip" data-code="482910">482910 Expired</button><button class="code-chip" data-code="999000">999000 Invalid</button></div>
+<div id="resultBox" class="result-box" aria-live="polite"></div>
+</div>
+<div class="security-note">🔒 Credential verification requires a secure server-side registry. Contact: <strong>0900007444</strong></div>
+</div>
+</section>
+<section id="credential">
+<div class="credential-header"><div style="font-size:28px">✦</div><div><h2 style="font-size:18px">Biruh Tesfa</h2><p style="font-size:10px;letter-spacing:1px">CREDENTIAL VERIFICATION</p></div></div>
+<div class="credential-body">
+<div class="status-ribbon">Active work authorization</div>
+<div class="top-grid">
+<div>
+<div class="photo-frame">
+<div class="avatar">
+<img id="cardPhoto" src="6478.jpg" alt="Candidate Photo">
+<div class="avatar-fallback" id="photoFallback">RC</div>
+</div>
+<div class="initials" id="photoBox">RC</div>
+</div>
+<input type="file" id="photoPicker" accept="image/*" style="display:none">
+<button type="button" class="photo-btn" onclick="document.getElementById('photoPicker').click()">ፎቶ ቀይር</button>
+<button type="button" class="photo-btn"</button>
+<div class="photo-caption">IMG_20261222_185613_263</div>
+</div>
+<div>
+<div class="eyebrow">CANDIDATE</div><div class="credential-name" id="cardName">Registered Candidate</div><div class="org">Biruh Tesfa</div>
+<div class="meta-grid">
+<div class="meta"><small>PASSPORT ID.</small><strong id="cardRef">EQ1401224</strong></div>
+<div class="meta"><small>EMPLOYEE ID</small><strong id="cardID">CCO-2027-01030</strong></div>
+<div class="meta"><small>WORK NAME</small><strong id="cardWork">Biruh Tesfa</strong></div>
+<div class="meta"><small>WORK TYPE</small><strong>---</strong></div>
+<div class="meta"><small>SEX</small><strong>Male</strong></div>
+<div class="meta"><small>PHONE</small><strong>0900007444</strong></div>
+<div class="meta"><small>ISSUED</small><strong id="cardIssued">—</strong></div>
+<div class="meta"><small>EXPIRES</small><strong id="cardExpires">—</strong></div>
+</div></div></div>
+<div class="badges"><div class="badge badge-green" id="cardStatus"></div><div class="badge badge-amber">VERIFIED AGENCY</div></div>
+<div class="divider"></div>
+<div class="bottom-grid">
+<div><div class="codes"><div class="barcode"></div><div class="qr"><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i></i></div></div><div class="code-text" id="cardCode">CCO-2027-01030</div></div>
+<div class="sig-box"><div class="sig-line">B. Tesfa</div><div class="sig-name">M.Tremblay</div><div class="sig-role">Director of Placement</div><div class="stamp">AUTHENTICATED · TORONTO</div></div>
+</div></div>
+<div class="credential-footer">Issued by Biruh Tesfa · Official verification card.</div>
+</section>
+<div class="card-actions" id="cardActions" style="display:none"><button class="download-btn" onclick="downloadCard()">Download Card</button><button class="print-btn" onclick="window.print()">Print Card</button></div>
+<section class="features-grid">
+<article class="info-card"><div class="info-kicker">Tamper-Resistant</div><p>Verification relies on server-issued records and secure validation.</p></article>
+<article class="info-card"><div class="info-kicker">Instant Result</div><p>View candidate information and credential status.</p></article>
+<article class="info-card"><div class="info-kicker">Privacy-First</div><p>A production registry protects candidate information and restricts access.</p></article>
+</section>
+</main>
+<footer><div class="container">
+<div class="footer-grid">
+<div><div class="footer-heading">ABOUT</div><div style="font-weight:800;margin-bottom:8px">Biruh Tesfa</div><p>Official Credential Verification Portal</p></div>
+<div><div class="footer-heading">CONTACT</div><p>0900007444</p><p>verify@bruhtesfa.com</p></div>
+<div><div class="footer-heading">LEGAL</div><p>Credential verification portal notice.</p></div>
+</div>
+<div class="footer-bottom">© 2026 Biruh Tesfa. All rights reserved.<br><button class="staff-btn" id="openStaffModal">Staff access</button></div>
+</div></footer>
+<div class="modal-backdrop" id="staffModal"><div class="modal">
+<h3>Staff access</h3><p style="font-size:13px;color:#64748b">Staff sign-in portal.</p>
+<input type="email" placeholder="Email" id="staffEmail"><input type="password" placeholder="Password" id="staffPassword">
+<p id="staffMsg" style="font-size:12px;color:#c41230;margin-bottom:10px"></p>
+<div class="modal-actions"><button class="btn-ghost" id="closeStaffModal">Cancel</button><button class="btn-primary" style="width:auto" id="staffLoginBtn">Sign in</button></div>
+</div></div>
+<script>
+const RECORDS={
+'372282':{status:'valid',badge:'✓ VERIFIED',name:'Registered Candidate',id:'BT-2026-372282',issued:'Jan 12, 2026',expires:'Jan 12, 2028',authority:'ብሩህ ተስፋ',photo:'6478.jpg'},
+'482910':{status:'expired',badge:'! EXPIRED',name:'Registered Candidate',id:'BT-2023-482910',issued:'May 04, 2023',expires:'May 04, 2025',authority:'ብሩህ ተስፋ',photo:'6478.jpg'}
+};
+const PHOTO_STORAGE_KEY='biruh_tesfa_custom_photo';
+const codeInput=document.getElementById('codeInput'),resultBox=document.getElementById('resultBox'),credential=document.getElementById('credential'),cardActions=document.getElementById('cardActions');
+const cardPhoto=document.getElementById('cardPhoto'),photoFallback=document.getElementById('photoFallback');
+let customPhotoData='';
+try{customPhotoData=localStorage.getItem(PHOTO_STORAGE_KEY)||''}catch(e){}
+
+function showPhoto(src,initials){
+photoFallback.textContent=initials||'RC';
+cardPhoto.onload=()=>{cardPhoto.style.display='block';photoFallback.style.display='none'};
+cardPhoto.onerror=()=>{cardPhoto.style.display='none';photoFallback.style.display='grid'};
+cardPhoto.src=src;
+}
+
+function compressImageToDataURL(file,maxSize=480,quality=0.78){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>{
+const img=new Image();
+img.onload=()=>{
+const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+const canvas=document.createElement('canvas');
+canvas.width=Math.max(1,Math.round(img.width*scale));
+canvas.height=Math.max(1,Math.round(img.height*scale));
+const ctx=canvas.getContext('2d');
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL('image/jpeg',quality));
+};
+img.onerror=reject;
+img.src=reader.result;
+};
+reader.onerror=reject;
+reader.readAsDataURL(file);
+});
+}
+
+function resetPhoto(){
+customPhotoData='';
+try{localStorage.removeItem(PHOTO_STORAGE_KEY)}catch(e){}
+const activeCode=(codeInput.value||'').replace(/\D/g,'').slice(0,6);
+const rec=RECORDS[activeCode];
+const initials=document.getElementById('photoBox').textContent||'RC';
+showPhoto((rec&&rec.photo)||'6478.jpg',initials);
+}
+
+function verifyCode(raw){
+const code=(raw||'').replace(/\D/g,'').slice(0,6);
+credential.style.display='none';cardActions.style.display='none';
+if(code.length!==6){resultBox.className='result-box invalid';resultBox.style.display='block';resultBox.innerHTML='<div class="result-status">Incomplete Code</div><p>Please enter all 6 digits.</p>';return}
+const rec=RECORDS[code];
+if(!rec){resultBox.className='result-box invalid';resultBox.style.display='block';resultBox.innerHTML='<div class="result-status">✕ NOT FOUND</div><p>No record matches this code. Please check the number.</p>';return}
+resultBox.className='result-box '+rec.status;resultBox.style.display='block';
+resultBox.innerHTML=`<div class="result-status">${rec.badge}</div><dl class="result-grid"><div><dt>Holder</dt><dd>${rec.name}</dd></div><div><dt>Credential ID</dt><dd>${rec.id}</dd></div><div><dt>Issued</dt><dd>${rec.issued}</dd></div><div><dt>Expires</dt><dd>${rec.expires}</dd></div><div><dt>Issuing Body</dt><dd>${rec.authority}</dd></div><div><dt>Verification Code</dt><dd>${code}</dd></div></dl>`;
+const initials=rec.name.split(' ').map(x=>x[0]).join('').slice(0,2);
+document.getElementById('cardName').textContent=rec.name;document.getElementById('cardRef').textContent='REG-'+code;document.getElementById('cardID').textContent=rec.id;document.getElementById('cardIssued').textContent=rec.issued;document.getElementById('cardExpires').textContent=rec.expires;document.getElementById('cardCode').textContent='REG-'+code;document.getElementById('photoBox').textContent=initials;document.getElementById('cardStatus').textContent=rec.badge;
+showPhoto(customPhotoData||rec.photo||'6478.jpg',initials);
+credential.style.display='block';cardActions.style.display='flex';
+}
+
+document.getElementById('photoPicker').addEventListener('change',async e=>{
+const file=e.target.files[0];
+if(!file)return;
+try{
+customPhotoData=await compressImageToDataURL(file);
+try{localStorage.setItem(PHOTO_STORAGE_KEY,customPhotoData)}catch(err){alert('የፎቶው ማህደረ ትውስታ ሞልቷል፤ በዚህ ክፍለ-ጊዜ ብቻ ይታያል።')}
+showPhoto(customPhotoData,document.getElementById('photoBox').textContent);
+}catch(err){alert('ፎቶውን ማስገባት አልተቻለም።')}
+});
+
+codeInput.addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)verifyCode(e.target.value);else{resultBox.style.display='none';credential.style.display='none';cardActions.style.display='none'}});
+document.getElementById('verifyBtn').addEventListener('click',()=>verifyCode(codeInput.value));
+document.querySelectorAll('.code-chip').forEach(chip=>chip.addEventListener('click',()=>{codeInput.value=chip.dataset.code;verifyCode(chip.dataset.code)}));
+async function downloadCard(){if(!window.html2canvas){alert('Internet connection required for image export.');return}const canvas=await html2canvas(credential,{scale:2,backgroundColor:'#ffffff'});const link=document.createElement('a');link.download='bruhtesfa-credential.png';link.href=canvas.toDataURL('image/png');link.click()}
+const staffModal=document.getElementById('staffModal');
+document.getElementById('openStaffModal').onclick=()=>staffModal.classList.add('open');
+document.getElementById('closeStaffModal').onclick=()=>staffModal.classList.remove('open');
+staffModal.addEventListener('click',e=>{if(e.target===staffModal)staffModal.classList.remove('open')});
+document.getElementById('staffLoginBtn').onclick=()=>{document.getElementById('staffMsg').textContent='Staff authentication requires a secure backend.'};
+const params=new URLSearchParams(window.location.search),urlCode=params.get('code');
+if(urlCode&&/^\d{6}$/.test(urlCode)){codeInput.value=urlCode;verifyCode(urlCode)}
+</script>
+</body>
+</html>
