@@ -17,10 +17,11 @@ header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top
 main{padding:32px 0 55px}
 .top-gallery{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:28px}
 .gallery-title{font-size:13px;font-weight:800;color:var(--crimson);letter-spacing:1px;margin-bottom:12px}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .gallery-item{background:#f8fafc;border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:center}
-.gallery-item img{width:100%;height:150px;object-fit:cover;object-position:top center;display:block;background:#e2e8f0}
-.gallery-label{padding:7px 8px;font-size:11px;font-weight:700;color:#334155;overflow-wrap:anywhere}
+.gallery-item img{width:100%;height:190px;object-fit:cover;object-position:top center;display:block;background:#e2e8f0}
+.gallery-label{padding:9px 10px;font-size:12px;font-weight:800;color:#1e293b;overflow-wrap:anywhere}
+.gallery-sub{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted)}
 .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:35px;align-items:start}
 .pill-badge{display:inline-block;background:#fdf0f2;color:var(--crimson);padding:7px 14px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:18px}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:18px}h1 span{color:var(--crimson)}
@@ -93,7 +94,7 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 .card-actions{display:flex;gap:10px;margin:15px auto;max-width:520px}
 .card-actions button{flex:1;padding:12px;border:0;border-radius:10px;cursor:pointer;font-weight:700}
 .download-btn{background:#111a2b;color:white}.print-btn{background:#e5eaf1;color:#111827}
-@media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
+@media(max-width:850px){.gallery-grid{grid-template-columns:1fr}.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
 @media(max-width:480px){.card{padding:18px}.top-grid{grid-template-columns:96px 1fr;gap:12px}.avatar{height:105px}.bottom-grid{grid-template-columns:1fr}.sig-box{text-align:left}}
 @media print{body *{visibility:hidden}#credential,#credential *{visibility:visible}#credential{display:block!important;position:absolute;top:0;left:0;width:100%;box-shadow:none}.card-actions{display:none}}
 </style>
@@ -104,10 +105,8 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 <section class="top-gallery" aria-label="Uploaded Photos">
 <div class="gallery-title">✦ UPLOADED PHOTOS</div>
 <div class="gallery-grid">
-<div class="gallery-item"><img src="K1HNPynntwYanePKoRxzgvqGC0X.jpg" alt="Candidate Photo 1"><div class="gallery-label">Photo 1</div></div>
-<div class="gallery-item"><img src="doc3.jpg" alt="Document 1"><div class="gallery-label">Document 1</div></div>
-<div class="gallery-item"><img src="K2MLXqFmmdwmtmcMOiwSrOmmR0F.jpg" alt="Candidate Photo 2"><div class="gallery-label">Photo 2</div></div>
-<div class="gallery-item"><img src="doc4.jpg" alt="Document 2"><div class="gallery-label">Document 2</div></div>
+<div class="gallery-item"><img src="K1HNPynntwYanePKoRxzgvqGC0X.jpg" alt="Dawit Takele"><div class="gallery-label">Dawit Takele<span class="gallery-sub">Passport ID: E00065245</span></div></div>
+<div class="gallery-item"><img src="K2MLXqFmmdwmtmcMOiwSrOmmR0F.jpg" alt="Gift Tadele"><div class="gallery-label">Gift Tadele<span class="gallery-sub">Passport ID: EQ1774770</span></div></div>
 </div>
 </section>
 <section class="hero-grid">
@@ -148,21 +147,21 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 <div>
 <div class="photo-frame">
 <div class="avatar">
-<img id="cardPhoto" src="6478.jpg" alt="Candidate Photo">
-<div class="avatar-fallback" id="photoFallback">RC</div>
+<img id="cardPhoto" src="K1HNPynntwYanePKoRxzgvqGC0X.jpg" alt="Candidate Photo">
+<div class="avatar-fallback" id="photoFallback">DT</div>
 </div>
-<div class="initials" id="photoBox">RC</div>
+<div class="initials" id="photoBox">DT</div>
 </div>
 <div class="photo-caption">IMG_20261222_185613_263</div>
 </div>
 <div>
-<div class="eyebrow">CANDIDATE</div><div class="credential-name" id="cardName">Registered Candidate</div><div class="org">Biruh Tesfa</div>
+<div class="eyebrow">CANDIDATE</div><div class="credential-name" id="cardName">Dawit Takele</div><div class="org">Biruh Tesfa</div>
 <div class="meta-grid">
-<div class="meta"><small>PASSPORT ID.</small><strong id="cardRef">EQ1451224</strong></div>
+<div class="meta"><small>PASSPORT ID.</small><strong id="cardRef">E00065245</strong></div>
 <div class="meta"><small>EMPLOYEE ID</small><strong id="cardID">CCO-2026-02030</strong></div>
 <div class="meta"><small>WORK NAME</small><strong id="cardWork">construction</strong></div>
 <div class="meta"><small>WORK TYPE</small><strong>---</strong></div>
-<div class="meta"><small>SEX</small><strong>Male</strong></div>
+<div class="meta"><small>SEX</small><strong id="cardSex">Male</strong></div>
 <div class="meta"><small>PHONE</small><strong>0900007444</strong></div>
 <div class="meta"><small>ISSUED</small><strong id="cardIssued">—</strong></div>
 <div class="meta"><small>EXPIRES</small><strong id="cardExpires">—</strong></div>
@@ -197,16 +196,15 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 <div class="modal-actions"><button class="btn-ghost" id="closeStaffModal">Cancel</button><button class="btn-primary" style="width:auto" id="staffLoginBtn">Sign in</button></div>
 </div></div>
 <script>
-const DEFAULT_PASSPORT='EQ1451224';
 const RECORDS={
-'372282':{status:'valid',badge:'✓ VERIFIED',name:'Registered Candidate',passport:DEFAULT_PASSPORT,id:'BT-2026-372282',issued:'Jan 12, 2026',expires:'Jan 12, 2028',authority:'ብሩህ ተስፋ',photo:'6478.jpg'},
-'482910':{status:'expired',badge:'! EXPIRED',name:'Registered Candidate',passport:DEFAULT_PASSPORT,id:'BT-2023-482910',issued:'May 04, 2023',expires:'May 04, 2025',authority:'ብሩህ ተስፋ',photo:'6478.jpg'}
+'372282':{status:'valid',badge:'✓ VERIFIED',name:'Dawit Takele',passport:'E00065245',sex:'Male',id:'BT-2026-372282',issued:'Jan 12, 2026',expires:'Jan 12, 2028',authority:'ብሩህ ተስፋ',photo:'K1HNPynntwYanePKoRxzgvqGC0X.jpg'},
+'482910':{status:'expired',badge:'! EXPIRED',name:'Gift Tadele',passport:'EQ1774770',sex:'Female',id:'BT-2023-482910',issued:'May 04, 2023',expires:'May 04, 2025',authority:'ብሩህ ተስፋ',photo:'K2MLXqFmmdwmtmcMOiwSrOmmR0F.jpg'}
 };
 const codeInput=document.getElementById('codeInput'),resultBox=document.getElementById('resultBox'),credential=document.getElementById('credential'),cardActions=document.getElementById('cardActions');
 const cardPhoto=document.getElementById('cardPhoto'),photoFallback=document.getElementById('photoFallback');
 
 function showPhoto(src,initials){
-photoFallback.textContent=initials||'RC';
+photoFallback.textContent=initials||'DT';
 cardPhoto.onload=()=>{cardPhoto.style.display='block';photoFallback.style.display='none'};
 cardPhoto.onerror=()=>{cardPhoto.style.display='none';photoFallback.style.display='grid'};
 cardPhoto.src=src;
@@ -219,18 +217,18 @@ if(code.length!==6){resultBox.className='result-box invalid';resultBox.style.dis
 const rec=RECORDS[code];
 if(!rec){resultBox.className='result-box invalid';resultBox.style.display='block';resultBox.innerHTML='<div class="result-status">✕ NOT FOUND</div><p>No record matches this code. Please check the number.</p>';return}
 resultBox.className='result-box '+rec.status;resultBox.style.display='block';
-resultBox.innerHTML=`<div class="result-status">${rec.badge}</div><dl class="result-grid"><div><dt>Holder</dt><dd>${rec.name}</dd></div><div><dt>Credential ID</dt><dd>${rec.id}</dd></div><div><dt>Issued</dt><dd>${rec.issued}</dd></div><div><dt>Expires</dt><dd>${rec.expires}</dd></div><div><dt>Issuing Body</dt><dd>${rec.authority}</dd></div><div><dt>Verification Code</dt><dd>${code}</dd></div></dl>`;
+resultBox.innerHTML=`<div class="result-status">${rec.badge}</div><dl class="result-grid"><div><dt>Holder</dt><dd>${rec.name}</dd></div><div><dt>Passport ID</dt><dd>${rec.passport}</dd></div><div><dt>Credential ID</dt><dd>${rec.id}</dd></div><div><dt>Issued</dt><dd>${rec.issued}</dd></div><div><dt>Expires</dt><dd>${rec.expires}</dd></div><div><dt>Verification Code</dt><dd>${code}</dd></div></dl>`;
 const initials=rec.name.split(' ').map(x=>x[0]).join('').slice(0,2);
-const passportVal=rec.passport||document.getElementById('cardRef').textContent||DEFAULT_PASSPORT;
 document.getElementById('cardName').textContent=rec.name;
-document.getElementById('cardRef').textContent=passportVal;
+document.getElementById('cardRef').textContent=rec.passport;
+document.getElementById('cardSex').textContent=rec.sex||'Male';
 document.getElementById('cardID').textContent=rec.id;
 document.getElementById('cardIssued').textContent=rec.issued;
 document.getElementById('cardExpires').textContent=rec.expires;
 document.getElementById('cardCode').textContent=code;
 document.getElementById('photoBox').textContent=initials;
 document.getElementById('cardStatus').textContent=rec.badge;
-showPhoto(rec.photo||'6478.jpg',initials);
+showPhoto(rec.photo||'K1HNPynntwYanePKoRxzgvqGC0X.jpg',initials);
 credential.style.display='block';cardActions.style.display='flex';
 }
 
