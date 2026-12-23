@@ -14,7 +14,13 @@ header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top
 .nav{display:flex;align-items:center;gap:14px;padding:15px 0}
 .logo-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#d91c3c,var(--crimson));display:grid;place-items:center;color:white;font-size:25px}
 .brand-title{font-size:21px;font-weight:800}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px}
-main{padding:40px 0 55px}
+main{padding:32px 0 55px}
+.top-gallery{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:28px}
+.gallery-title{font-size:13px;font-weight:800;color:var(--crimson);letter-spacing:1px;margin-bottom:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-item{background:#f8fafc;border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:center}
+.gallery-item img{width:100%;height:150px;object-fit:cover;object-position:top center;display:block;background:#e2e8f0}
+.gallery-label{padding:7px 8px;font-size:11px;font-weight:700;color:#334155;overflow-wrap:anywhere}
 .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:35px;align-items:start}
 .pill-badge{display:inline-block;background:#fdf0f2;color:var(--crimson);padding:7px 14px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:18px}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:18px}h1 span{color:var(--crimson)}
@@ -87,7 +93,7 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 .card-actions{display:flex;gap:10px;margin:15px auto;max-width:520px}
 .card-actions button{flex:1;padding:12px;border:0;border-radius:10px;cursor:pointer;font-weight:700}
 .download-btn{background:#111a2b;color:white}.print-btn{background:#e5eaf1;color:#111827}
-@media(max-width:850px){.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
+@media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
 @media(max-width:480px){.card{padding:18px}.top-grid{grid-template-columns:96px 1fr;gap:12px}.avatar{height:105px}.bottom-grid{grid-template-columns:1fr}.sig-box{text-align:left}}
 @media print{body *{visibility:hidden}#credential,#credential *{visibility:visible}#credential{display:block!important;position:absolute;top:0;left:0;width:100%;box-shadow:none}.card-actions{display:none}}
 </style>
@@ -95,6 +101,15 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 <body>
 <header><div class="container nav"><div class="logo-mark">✦</div><div><div class="brand-title">Biruh Tesfa</div><div class="brand-sub">INTERNATIONAL TALENT ACQUISITION</div></div></div></header>
 <main class="container">
+<section class="top-gallery" aria-label="Uploaded Photos">
+<div class="gallery-title">✦ UPLOADED PHOTOS</div>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="K0kBnJRSQqDcqJqbH.jpg" alt="Candidate Photo 1"><div class="gallery-label">Photo 1</div></div>
+<div class="gallery-item"><img src="K1HNPynntwYanePKo.jpg" alt="Document 1"><div class="gallery-label">Document 1</div></div>
+<div class="gallery-item"><img src="K2BwQdhOdswiZWARu.jpg" alt="Document 2"><div class="gallery-label">Document 2</div></div>
+<div class="gallery-item"><img src="K2MLXqFmmdwmtmc.jpg" alt="Candidate Photo 2"><div class="gallery-label">Photo 2</div></div>
+</div>
+</section>
 <section class="hero-grid">
 <div>
 <div class="pill-badge">✦ VERIFIED CREDENTIAL PORTAL</div>
