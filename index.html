@@ -53,6 +53,24 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:18px}h1 span{co
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .info-card{background:white;padding:23px;border-radius:17px;border:1px solid var(--border)}
 .info-kicker{color:var(--crimson);font-weight:800;font-size:12px;margin-bottom:10px}
+.accept-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-top:32px}
+.accept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.accept-input{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;outline:0;background:#fff}
+.accept-input:focus{border-color:var(--green)}
+.accept-file-wrap{margin-bottom:14px}
+.accept-file-label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:6px}
+.accept-preview{display:none;width:76px;height:76px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #cbd5e1;margin-top:8px}
+.accept-preview.show{display:block}
+.accept-check{display:flex;align-items:center;gap:10px;font-size:13px;color:#334155;margin-bottom:14px}
+.btn-accept{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer}
+.accepted-banner{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#f0fdf4;border:1px solid #86efac}
+.accepted-banner.show{display:flex;align-items:flex-start;gap:14px}
+.tick-circle{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;flex-shrink:0}
+.acc-photo{width:68px;height:68px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #86efac;flex-shrink:0;display:none}
+.acc-photo.show{display:block}
+.receipt-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-cancel-acc{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.btn-cancel-acc:hover{background:#fecaca}
 footer{background:white;border-top:1px solid var(--border);padding:35px 0}
 .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px}
 .footer-heading{font-size:12px;color:#7a869a;font-weight:800;margin-bottom:10px}
@@ -94,7 +112,7 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 .card-actions{display:flex;gap:10px;margin:15px auto;max-width:520px}
 .card-actions button{flex:1;padding:12px;border:0;border-radius:10px;cursor:pointer;font-weight:700}
 .download-btn{background:#111a2b;color:white}.print-btn{background:#e5eaf1;color:#111827}
-@media(max-width:850px){.gallery-grid{grid-template-columns:1fr}.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
+@media(max-width:850px){.gallery-grid,.accept-grid{grid-template-columns:1fr}.hero-grid,.features-grid,.footer-grid{grid-template-columns:1fr}main{padding:25px 0}}
 @media(max-width:480px){.card{padding:18px}.top-grid{grid-template-columns:96px 1fr;gap:12px}.avatar{height:105px}.bottom-grid{grid-template-columns:1fr}.sig-box{text-align:left}}
 @media print{body *{visibility:hidden}#credential,#credential *{visibility:visible}#credential{display:block!important;position:absolute;top:0;left:0;width:100%;box-shadow:none}.card-actions{display:none}}
 </style>
@@ -180,6 +198,41 @@ footer p{font-size:13px;color:var(--muted);margin-bottom:5px}
 <article class="info-card"><div class="info-kicker">Instant Result</div><p>View candidate information and credential status.</p></article>
 <article class="info-card"><div class="info-kicker">Privacy-First</div><p>A production registry protects candidate information and restricts access.</p></article>
 </section>
+<section class="accept-card" aria-label="Candidate Acceptance Form">
+  <div class="card-header">
+    <div class="card-title">Candidate Acceptance Form</div>
+    <span class="chip-subtle">ACCEPTANCE</span>
+  </div>
+  <p class="card-desc">Fill in the details, upload a photo, and confirm acceptance to generate the green receipt.</p>
+  <form id="acceptForm">
+    <div class="accept-grid">
+      <input class="accept-input" type="text" id="accName" placeholder="Full Name (e.g. Dawit Takele)" required>
+      <input class="accept-input" type="text" id="accPassport" placeholder="Passport ID (e.g. E00065245)" required>
+      <input class="accept-input" type="text" id="accCode" inputmode="numeric" maxlength="6" placeholder="6-digit Code" required>
+    </div>
+    <div class="accept-file-wrap">
+      <label class="accept-file-label" for="accPhoto">Candidate Photo (optional, max 2MB)</label>
+      <input class="accept-input" type="file" id="accPhoto" accept="image/*">
+      <img id="accPreview" class="accept-preview" alt="Selected photo preview">
+    </div>
+    <label class="accept-check">
+      <input type="checkbox" id="accAgree" required>
+      <span>I confirm the submitted credential details are accurate and accept the terms.</span>
+    </label>
+    <button type="submit" class="btn-accept">Accept &amp; Submit</button>
+  </form>
+  <div id="acceptedReceipt" class="accepted-banner" aria-live="polite">
+    <div class="tick-circle">✓</div>
+    <img id="accReceiptPhoto" class="acc-photo" alt="Accepted candidate photo">
+    <div style="flex:1">
+      <div style="font-weight:900;color:#0f7640;font-size:15px">ACCEPTED</div>
+      <div id="accSummary" style="font-size:13px;color:#1e293b;margin-top:4px"></div>
+      <div class="receipt-actions">
+        <button type="button" class="btn-cancel-acc" id="cancelAcceptanceBtn">Cancel / Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="container">
 <div class="footer-grid">
@@ -249,6 +302,69 @@ document.getElementById('openStaffModal').onclick=()=>staffModal.classList.add('
 document.getElementById('closeStaffModal').onclick=()=>staffModal.classList.remove('open');
 staffModal.addEventListener('click',e=>{if(e.target===staffModal)staffModal.classList.remove('open')});
 document.getElementById('staffLoginBtn').onclick=()=>{document.getElementById('staffMsg').textContent='Staff authentication requires a secure backend.'};
+
+const acceptForm=document.getElementById('acceptForm'),acceptedReceipt=document.getElementById('acceptedReceipt'),accSummary=document.getElementById('accSummary'),cancelAcceptanceBtn=document.getElementById('cancelAcceptanceBtn');
+const accPhoto=document.getElementById('accPhoto'),accPreview=document.getElementById('accPreview'),accReceiptPhoto=document.getElementById('accReceiptPhoto');
+let currentPhotoData='';
+
+accPhoto.addEventListener('change',e=>{
+const file=e.target.files&&e.target.files[0];
+currentPhotoData='';
+accPreview.classList.remove('show');
+accPreview.removeAttribute('src');
+if(!file)return;
+if(file.size>2*1024*1024){alert('Please choose an image under 2MB.');accPhoto.value='';return}
+const reader=new FileReader();
+reader.onload=()=>{
+currentPhotoData=String(reader.result||'');
+accPreview.src=currentPhotoData;
+accPreview.classList.add('show');
+};
+reader.readAsDataURL(file);
+});
+
+function renderReceipt(data){
+accSummary.innerHTML=`<strong>${data.name}</strong> · Passport: <strong>${data.passport}</strong> · Code: <strong>${data.code}</strong> · ${data.time}`;
+if(data.photo){
+accReceiptPhoto.src=data.photo;
+accReceiptPhoto.classList.add('show');
+}else{
+accReceiptPhoto.removeAttribute('src');
+accReceiptPhoto.classList.remove('show');
+}
+acceptedReceipt.classList.add('show');
+}
+
+acceptForm.addEventListener('submit',e=>{
+e.preventDefault();
+const code=document.getElementById('accCode').value.replace(/\D/g,'').slice(0,6);
+if(code.length!==6){alert('Please enter a 6-digit code.');return}
+const data={
+name:document.getElementById('accName').value.trim(),
+passport:document.getElementById('accPassport').value.trim().toUpperCase(),
+code,
+photo:currentPhotoData||'',
+time:new Date().toLocaleString()
+};
+try{localStorage.setItem('biruh_last_acceptance',JSON.stringify(data))}
+catch(_){alert('Photo is too large for browser storage. Submitting without saving photo.')}
+renderReceipt(data);
+});
+
+cancelAcceptanceBtn.addEventListener('click',()=>{
+localStorage.removeItem('biruh_last_acceptance');
+acceptedReceipt.classList.remove('show');
+accSummary.innerHTML='';
+accReceiptPhoto.removeAttribute('src');
+accReceiptPhoto.classList.remove('show');
+accPreview.removeAttribute('src');
+accPreview.classList.remove('show');
+currentPhotoData='';
+acceptForm.reset();
+});
+
+const savedAcc=localStorage.getItem('biruh_last_acceptance');
+if(savedAcc){try{renderReceipt(JSON.parse(savedAcc))}catch(_){}}
 const params=new URLSearchParams(window.location.search),urlCode=params.get('code');
 if(urlCode&&/^\d{6}$/.test(urlCode)){codeInput.value=urlCode;verifyCode(urlCode)}
 </script>
